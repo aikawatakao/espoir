@@ -1,0 +1,147 @@
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String?   @unique
+  emailVerified DateTime?
+  image         String?
+  accounts      Account[]
+  sessions      Session[]
+  store         Store?
+  reviews       Review[]  @relation("UserReviews") // Reviews written by this user (if logged in)
+  replies       Review[]  @relation("UserReplies") // Replies written by this user (as store owner)
+ 
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Account {
+  id                 String  @id @default(cuid())
+  userId             String
+  type               String
+  provider           String
+  providerAccountId  String
+  refresh_token      String?
+  access_token       String?
+  expires_at         Int?
+  token_type         String?
+  scope              String?
+  id_token           String?
+  session_state      String?
+ 
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+ 
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+ 
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+ 
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model VerificationToken {
+  identifier String
+  token      String
+  expires    DateTime
+ 
+  @@unique([identifier, token])
+}
+
+// Application Models
+
+model Store {
+  id          String   @id @default(cuid())
+  name        String
+  ownerId     String   @unique
+  owner       User     @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  reviews     Review[]
+  surveys     Survey[]
+  coupons     Coupon[]
+  
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  timezone    String   @default("Asia/Tokyo")
+}
+
+model Review {
+  id          String   @id @default(cuid())
+  storeId     String
+  store       Store    @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  authorName  String
+  rating      Int
+  content     String
+  
+  // Optional link to a registered user
+  authorId    String?
+  author      User?    @relation("UserReviews", fields: [authorId], references: [id])
+
+  // Reply
+  replyContent String?
+  repliedAt    DateTime?
+  replierId    String?
+  replier      User?     @relation("UserReplies", fields: [replierId], references: [id])
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Survey {
+  id          String   @id @default(cuid())
+  storeId     String
+  store       Store    @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  title       String
+  questions   String   // JSON string for simplicity in SQLite
+  
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  responses   SurveyResponse[]
+}
+
+model SurveyResponse {
+  id        String   @id @default(cuid())
+  surveyId  String
+  survey    Survey   @relation(fields: [surveyId], references: [id], onDelete: Cascade)
+  answers   String   // JSON string of answers
+  
+  createdAt DateTime @default(now())
+}
+
+model Coupon {
+  id          String   @id @default(cuid())
+  storeId     String
+  store       Store    @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  name        String
+  probability Float
+  expiresAt   DateTime
+  draws       CouponDraw[]
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model CouponDraw {
+  id          String   @id @default(cuid())
+  couponId    String
+  coupon      Coupon   @relation(fields: [couponId], references: [id], onDelete: Cascade)
+  isWin       Boolean
+  code        String?
+  
+  createdAt   DateTime @default(now())
+}

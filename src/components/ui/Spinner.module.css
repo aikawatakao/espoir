@@ -1,0 +1,36 @@
+.spinner {
+    display: inline-block;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.75s linear infinite;
+    color: hsl(var(--primary));
+}
+
+.sm {
+    width: 1rem;
+    height: 1rem;
+    border-width: 2px;
+}
+
+.md {
+    width: 1.5rem;
+    height: 1.5rem;
+    border-width: 2px;
+}
+
+.lg {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-width: 3px;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}

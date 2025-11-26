@@ -1,0 +1,89 @@
+.container {
+    display: flex;
+    min-height: 100vh;
+    background-color: hsl(var(--muted));
+}
+
+.sidebar {
+    width: 250px;
+    background-color: hsl(var(--card));
+    border-right: 1px solid hsl(var(--border));
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+}
+
+.logo {
+    padding: 1.5rem;
+    border-bottom: 1px solid hsl(var(--border));
+}
+
+.logo h2 {
+    font-size: 1.25rem;
+    color: hsl(var(--primary));
+}
+
+.nav {
+    flex: 1;
+    padding: 1.5rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.navLink {
+    width: 100%;
+}
+
+.navButton {
+    width: 100%;
+    justify-content: flex-start;
+}
+
+.active {
+    background-color: hsl(var(--secondary) / 0.1);
+    color: hsl(var(--secondary));
+}
+
+.userProfile {
+    padding: 1.5rem;
+    border-top: 1px solid hsl(var(--border));
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.avatar {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background-color: hsl(var(--primary));
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+}
+
+.userInfo {
+    display: flex;
+    flex-direction: column;
+}
+
+.userName {
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.storeName {
+    font-size: 0.75rem;
+    color: hsl(var(--muted-foreground));
+}
+
+.main {
+    flex: 1;
+    padding: 2rem;
+    overflow-y: auto;
+}

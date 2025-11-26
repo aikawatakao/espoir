@@ -1,0 +1,63 @@
+.badge {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 9999px;
+    border: 1px solid transparent;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1;
+    transition: colors 0.2s;
+}
+
+.badge:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px hsl(var(--background)), 0 0 0 4px hsl(var(--ring));
+}
+
+/* Variants */
+.default {
+    border-color: transparent;
+    background-color: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+}
+
+.default:hover {
+    background-color: hsl(var(--primary) / 0.8);
+}
+
+.secondary {
+    border-color: transparent;
+    background-color: hsl(var(--secondary));
+    color: hsl(var(--secondary-foreground));
+}
+
+.secondary:hover {
+    background-color: hsl(var(--secondary) / 0.8);
+}
+
+.destructive {
+    border-color: transparent;
+    background-color: hsl(var(--destructive));
+    color: hsl(var(--destructive-foreground));
+}
+
+.destructive:hover {
+    background-color: hsl(var(--destructive) / 0.8);
+}
+
+.outline {
+    color: hsl(var(--foreground));
+    border-color: hsl(var(--border));
+}
+
+.success {
+    border-color: transparent;
+    background-color: hsl(142 76% 36%);
+    /* Green 600 */
+    color: white;
+}
+
+.success:hover {
+    background-color: hsl(142 76% 36% / 0.8);
+}

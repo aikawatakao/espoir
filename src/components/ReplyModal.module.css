@@ -1,0 +1,39 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.originalReview {
+    padding: 1rem;
+    background-color: hsl(var(--muted));
+    border-radius: var(--radius);
+}
+
+.label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: hsl(var(--muted-foreground));
+    margin-bottom: 0.5rem;
+}
+
+.content {
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+.draftSection {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.draftHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.textarea {
+    min-height: 200px;
+}

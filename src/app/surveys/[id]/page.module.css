@@ -1,0 +1,87 @@
+.container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: hsl(var(--muted));
+    padding: 1rem;
+}
+
+.progressBar {
+    width: 100%;
+    max-width: 500px;
+    height: 4px;
+    background-color: hsl(var(--border));
+    border-radius: 2px;
+    margin-bottom: 2rem;
+    overflow: hidden;
+}
+
+.progressFill {
+    height: 100%;
+    background-color: hsl(var(--primary));
+    transition: width 0.3s ease;
+}
+
+.card {
+    width: 100%;
+    max-width: 500px;
+}
+
+.content {
+    padding-top: 1rem;
+}
+
+.stepContent {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.nextButton {
+    margin-top: 1rem;
+}
+
+.buttonGroup {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 1rem;
+}
+
+.textarea {
+    min-height: 150px;
+}
+
+.instruction {
+    font-size: 0.875rem;
+    color: hsl(var(--muted-foreground));
+    text-align: center;
+}
+
+.generatedArea {
+    min-height: 150px;
+    background-color: hsl(var(--muted) / 0.3);
+}
+
+.postButton {
+    background-color: #4285F4;
+    color: white;
+}
+
+.postButton:hover {
+    background-color: #3367D6;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

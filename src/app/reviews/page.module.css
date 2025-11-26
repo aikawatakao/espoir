@@ -1,0 +1,95 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.title {
+    font-size: 1.875rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.subtitle {
+    color: hsl(var(--muted-foreground));
+}
+
+.controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+
+.filters {
+    display: flex;
+    gap: 0.5rem;
+    background-color: hsl(var(--card));
+    padding: 0.25rem;
+    border-radius: var(--radius);
+    border: 1px solid hsl(var(--border));
+}
+
+.search {
+    width: 300px;
+}
+
+.list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.reviewCard {
+    transition: border-color 0.2s;
+}
+
+.reviewCard:hover {
+    border-color: hsl(var(--primary) / 0.5);
+}
+
+.reviewContent {
+    padding: 1.5rem;
+}
+
+.reviewHeader {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.75rem;
+}
+
+.authorInfo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.author {
+    font-weight: 600;
+}
+
+.date {
+    font-size: 0.875rem;
+    color: hsl(var(--muted-foreground));
+}
+
+.rating {
+    color: hsl(45 93% 47%);
+    letter-spacing: 2px;
+}
+
+.reviewText {
+    line-height: 1.6;
+    margin-bottom: 1rem;
+}
+
+.reviewFooter {
+    display: flex;
+    justify-content: flex-end;
+}

@@ -1,0 +1,69 @@
+.container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: hsl(var(--muted));
+    padding: 1rem;
+}
+
+.card {
+    width: 100%;
+    max-width: 400px;
+    border-color: hsl(var(--border));
+}
+
+.header {
+    text-align: center;
+    padding-bottom: 2rem;
+}
+
+.title {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.description {
+    color: hsl(var(--muted-foreground));
+    font-size: 0.875rem;
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.googleButton {
+    width: 100%;
+    background-color: white;
+    color: hsl(var(--foreground));
+    border: 1px solid hsl(var(--border));
+    justify-content: center;
+}
+
+.googleButton:hover {
+    background-color: hsl(var(--accent));
+}
+
+.footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 0.75rem;
+    color: hsl(var(--muted-foreground));
+    margin-top: 1rem;
+}
+
+.link {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.link:hover {
+    color: hsl(var(--foreground));
+}
+
+.divider {
+    margin: 0 0.5rem;
+}

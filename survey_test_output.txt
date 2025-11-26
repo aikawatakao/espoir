@@ -1,0 +1,33 @@
+
+
+Running 1 test using 1 worker
+
+[1A[2K[1/1] [chromium] › e2e\survey.spec.ts:3:5 › should create and answer a survey
+[1A[2K  1) [chromium] › e2e\survey.spec.ts:3:5 › should create and answer a survey ───────────────────────
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoBeVisible[2m([22m[2m)[22m failed
+
+    Locator: getByText('Survey 1764170477519')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+    [2m  - Expect "toBeVisible" with timeout 5000ms[22m
+    [2m  - waiting for getByText('Survey 1764170477519')[22m
+
+
+      29 |     // Go to public survey page
+      30 |     await page.goto(`/s/${surveyId}`);
+    > 31 |     await expect(page.getByText(surveyTitle)).toBeVisible();
+         |                                               ^
+      32 |
+      33 |     // Answer questions
+      34 |     // Q1: Single select
+        at C:\Users\aikaw\.gemini\antigravity\scratch\review-service-app\e2e\survey.spec.ts:31:47
+
+    Error Context: test-results\survey-should-create-and-answer-a-survey-chromium\error-context.md
+
+
+[1A[2K  1 failed
+    [chromium] › e2e\survey.spec.ts:3:5 › should create and answer a survey ────────────────────────

@@ -1,0 +1,28 @@
+
+
+Running 1 test using 1 worker
+
+[1A[2K[1/1] [chromium] › e2e\settings.spec.ts:3:5 › should update store settings
+[1A[2K  1) [chromium] › e2e\settings.spec.ts:3:5 › should update store settings ──────────────────────────
+
+    [31mTest timeout of 30000ms exceeded.[39m
+
+    Error: page.click: Test timeout of 30000ms exceeded.
+    Call log:
+    [2m  - waiting for locator('text=Coupon 1764169411071').locator('..').locator('button:has-text("削除")')[22m
+
+
+      49 |     // Delete Coupon
+      50 |     page.on('dialog', dialog => dialog.accept()); // Handle confirm dialog
+    > 51 |     await page.click(`text=${couponName} >> .. >> button:has-text("削除")`); // Target delete button near the coupon name
+         |                ^
+      52 |     // Or better selector: find the row with couponName, then find delete button.
+      53 |     // The UI structure: div > div > div(name) ... button(Delete)
+      54 |     // await page.locator(`div:has-text("${couponName}")`).getByRole('button', { name: '削除' }).click(); 
+        at C:\Users\aikaw\.gemini\antigravity\scratch\review-service-app\e2e\settings.spec.ts:51:16
+
+    Error Context: test-results\settings-should-update-store-settings-chromium\error-context.md
+
+
+[1A[2K  1 failed
+    [chromium] › e2e\settings.spec.ts:3:5 › should update store settings ───────────────────────────
